@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: 240 20% 98%;
+    --text-primary: 222 47% 11%;
+    --text-secondary: 215 16% 47%;
+    --glass-bg: 255 255 255;
+    --glass-border: 0 0 0;
+    --accent-cyan: 34 211 238;
+  }
+
+  .dark {
+    --bg-primary: 225 36% 5%;
+    --text-primary: 210 40% 98%;
+    --text-secondary: 215 20% 65%;
+    --glass-bg: 15 23 42;
+    --glass-border: 255 255 255;
+  }
+}
+
+body {
+  @apply bg-[hsl(var(--bg-primary))] text-[hsl(var(--text-primary))] font-inter overflow-x-hidden transition-colors duration-300;
+  background-image:
+    radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 40% 20%, hsla(28, 100%, 74%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(340, 100%, 76%, 0.1) 0px, transparent 50%);
+  background-color: #030712;
+}
+
+body:not(.dark) {
+  background-image:
+    radial-gradient(at 40% 20%, hsla(28, 100%, 74%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.2) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(340, 100%, 76%, 0.2) 0px, transparent 50%);
+  background-color: #f8fafc;
+}
+
+
+.code-font {
+  @apply font-mono;
+}
+
+/* Glass Card */
+.glass-card {
+  @apply bg-white/60 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/20 dark:border-white/5 shadow-xl dark:shadow-2xl transition-all duration-300;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full;
+}
